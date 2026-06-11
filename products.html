@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - Rapid Sales</title>
+  <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+  <header>
+    <h1>Products</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html">Cart</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="products-container" class="products"></div>
+  </main>
+
+  <script>
+    // ✅ Fetch products from backend API
+    fetch("http://localhost:5000/products")
+      .then(res => res.json())
+      .then(products => {
+        let container = document.getElementById("products-container");
+        container.innerHTML = "";
+
+        products.forEach(p => {
+          let div = document.createElement("div");
+          div.classList.add("product-card");
+          div.innerHTML = `
+            <img src="images/${p.image}" alt="${p.name}">
+            <div class="product-card-content">
+              <h3>${p.name}</h3>
+              <p>₹${p.price}</p>
+              <button onclick="addToCart(${p.id}, '${p.name}', ${p.price})">Add to Cart</button>
+            </div>
+          `;
+          container.appendChild(div);
+        });
+      })
+      .catch(err => {
+        console.error("Error loading products:", err);
+        document.getElementById("products-container").innerHTML = 
+          "<p style='text-align:center;padding:2rem;color:var(--accent);'>Failed to load products. Please try again later.</p>";
+      });
+
+    // ✅ Add to cart function (localStorage)
+    function addToCart(id, name, price) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ id, name, price });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      
+      // Create a nice alert instead of using the default alert
+      const alert = document.createElement('div');
+      alert.classList.add('alert');
+      alert.textContent = `${name} added to cart!`;
+      document.body.appendChild(alert);
+      
+      // Remove the alert after animation completes
+      setTimeout(() => {
+        alert.remove();
+      }, 3000);
+    }
+  </script>
+</body>
+</html>

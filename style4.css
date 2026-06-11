@@ -1,0 +1,370 @@
+    /* Base styles and variables */
+    :root {
+      --primary: #4a6de5;
+      --primary-dark: #3a5bd0;
+      --secondary: #f8f9fa;
+      --accent: #ff6b6b;
+      --dark: #2d3436;
+      --light: #ffffff;
+      --gray: #dfe6e9;
+      --success: #00b894;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background-color: #f9fafb;
+      animation: fadeIn 0.5s ease-in;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header styles with animation */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: var(--light);
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 60%);
+      transform: rotate(30deg);
+      animation: shimmer 8s infinite linear;
+    }
+
+    header h1 {
+      position: relative;
+      font-size: 2.5rem;
+      letter-spacing: 1px;
+      animation: slideDown 0.7s ease-out;
+    }
+
+    /* Navigation styles with hover effects */
+    nav {
+      background-color: var(--light);
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: center;
+      padding: 0.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav a {
+      color: var(--dark);
+      text-decoration: none;
+      padding: 1rem 1.5rem;
+      margin: 0 0.5rem;
+      border-radius: 4px;
+      transition: var(--transition);
+      position: relative;
+      font-weight: 500;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 3px;
+      background-color: var(--primary);
+      transition: var(--transition);
+      transform: translateX(-50%);
+    }
+
+    nav a:hover {
+      color: var(--primary);
+      background-color: rgba(74, 109, 229, 0.1);
+    }
+
+    nav a:hover::after {
+      width: 80%;
+    }
+
+    /* Main content area */
+    main {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      flex-grow: 1;
+      width: 100%;
+    }
+
+    /* Cart container */
+    #cart-container {
+      background: var(--light);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.5s ease-out;
+    }
+
+    /* Empty cart message */
+    #cart-container > p {
+      text-align: center;
+      padding: 2rem;
+      font-size: 1.2rem;
+      color: #666;
+    }
+
+    /* Cart item styles */
+    .cart-item {
+      display: flex;
+      align-items: center;
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--gray);
+      animation: slideIn 0.4s ease-out;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .cart-item-info {
+      flex-grow: 1;
+    }
+
+    .cart-item-info h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+    }
+
+    .cart-item-info p {
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    /* Quantity controls */
+    .cart-quantity {
+      display: flex;
+      align-items: center;
+      margin: 0 1.5rem;
+    }
+
+    .cart-qty-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .cart-qty-btn:hover {
+      background: var(--primary-dark);
+      transform: scale(1.1);
+    }
+
+    .cart-qty-input {
+      width: 50px;
+      height: 36px;
+      text-align: center;
+      border: 2px solid var(--gray);
+      border-radius: 5px;
+      margin: 0 0.5rem;
+      font-weight: 600;
+    }
+
+    /* Remove button */
+    .remove-btn {
+      background-color: var(--accent);
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .remove-btn:hover {
+      background-color: #ff5252;
+      transform: translateY(-2px);
+    }
+
+    /* Total section */
+    .cart-total {
+      text-align: right;
+      padding: 1.5rem;
+      margin-top: 1rem;
+      border-top: 2px solid var(--gray);
+      animation: fadeIn 0.5s ease-in;
+    }
+
+    .cart-total h3 {
+      font-size: 1.5rem;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .cart-total p {
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    /* Checkout button */
+    #checkoutBtn {
+      display: block;
+      width: 100%;
+      background-color: var(--success);
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+      animation: fadeUp 0.5s ease-out 0.2s both;
+    }
+
+    #checkoutBtn:hover {
+      background-color: #00a382;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    #checkoutBtn:active {
+      transform: translateY(0);
+    }
+
+    /* Continue shopping link */
+    .continue-shopping {
+      display: block;
+      text-align: center;
+      margin-top: 1.5rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .continue-shopping:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from { 
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDown {
+      from { 
+        transform: translateY(-20px);
+        opacity: 0;
+      }
+      to { 
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideIn {
+      from { 
+        transform: translateX(-20px);
+        opacity: 0;
+      }
+      to { 
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(30deg); }
+      100% { transform: translateX(100%) translateY(100%) rotate(30deg); }
+    }
+
+    /* Stagger animation for cart items */
+    .cart-item:nth-child(1) { animation-delay: 0.1s; }
+    .cart-item:nth-child(2) { animation-delay: 0.2s; }
+    .cart-item:nth-child(3) { animation-delay: 0.3s; }
+    .cart-item:nth-child(4) { animation-delay: 0.4s; }
+    .cart-item:nth-child(5) { animation-delay: 0.5s; }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      
+      nav {
+        flex-wrap: wrap;
+      }
+      
+      nav a {
+        padding: 0.8rem 1rem;
+        margin: 0.2rem;
+        font-size: 0.9rem;
+      }
+      
+      .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .cart-quantity {
+        margin: 1rem 0;
+        width: 100%;
+        justify-content: center;
+      }
+      
+      .remove-btn {
+        align-self: flex-end;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #cart-container {
+        padding: 1rem;
+      }
+      
+      .cart-item {
+        padding: 1rem;
+      }
+    }

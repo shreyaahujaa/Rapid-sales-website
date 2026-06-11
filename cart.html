@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart - Rapid Sales</title>
+  <link rel="stylesheet" href="style4.css">
+
+</head>
+<body>
+  <header>
+    <h1>Your Cart</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html">Cart</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="cart-container"></div>
+    <button id="checkoutBtn">Proceed to Checkout</button>
+    <a href="products.html" class="continue-shopping">← Continue Shopping</a>
+  </main>
+
+  <script>
+    // Sample cart data for demonstration
+    const sampleCart = [
+      { id: 1, name: "Wireless Headphones", price: 4999, quantity: 1 },
+      { id: 2, name: "Smart Watch", price: 8999, quantity: 2 },
+      { id: 4, name: "Smartphone", price: 24999, quantity: 1 }
+    ];
+
+    function loadCart() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || sampleCart;
+      let container = document.getElementById("cart-container");
+      container.innerHTML = "";
+
+      if (cart.length === 0) {
+        container.innerHTML = "<p>Your cart is empty.</p>";
+        document.getElementById("checkoutBtn").style.display = "none";
+        return;
+      }
+
+      let total = 0;
+      cart.forEach((item, index) => {
+        const itemTotal = item.price * (item.quantity || 1);
+        total += itemTotal;
+        
+        let div = document.createElement("div");
+        div.classList.add("cart-item");
+        div.innerHTML = `
+          <div class="cart-item-info">
+            <h3>${item.name}</h3>
+            <p>₹${item.price.toLocaleString()} each</p>
+          </div>
+          <div class="cart-quantity">
+            <button class="cart-qty-btn minus" onclick="updateCartQuantity(${index}, -1)">-</button>
+            <input type="number" class="cart-qty-input" value="${item.quantity || 1}" min="1" max="99" onchange="updateCartQuantityInput(${index}, this.value)">
+            <button class="cart-qty-btn plus" onclick="updateCartQuantity(${index}, 1)">+</button>
+          </div>
+          <p class="item-total">₹${itemTotal.toLocaleString()}</p>
+          
+          <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+        `;
+        container.appendChild(div);
+      });
+
+      let totalDiv = document.createElement("div");
+      totalDiv.classList.add("cart-total");
+      totalDiv.innerHTML = `
+        <h3>Total: ₹${total.toLocaleString()}</h3>
+        <p>Free shipping on orders over ₹5000</p>
+      `;
+      container.appendChild(totalDiv);
+    }
+
+    function updateCartQuantity(index, change) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || sampleCart;
+      cart[index].quantity = (cart[index].quantity || 1) + change;
+      
+      // Ensure quantity is at least 1
+      if (cart[index].quantity < 1) cart[index].quantity = 1;
+      if (cart[index].quantity > 99) cart[index].quantity = 99;
+      
+      localStorage.setItem("cart", JSON.stringify(cart));
+      loadCart();
+    }
+    
+    function updateCartQuantityInput(index, value) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || sampleCart;
+      const quantity = parseInt(value) || 1;
+      
+      // Ensure quantity is within valid range
+      if (quantity < 1) cart[index].quantity = 1;
+      else if (quantity > 99) cart[index].quantity = 99;
+      else cart[index].quantity = quantity;
+      
+      localStorage.setItem("cart", JSON.stringify(cart));
+      loadCart();
+    }
+
+    function removeItem(index) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || sampleCart;
+      
+      // Add removal animation
+      const cartItems = document.querySelectorAll('.cart-item');
+      if (cartItems[index]) {
+        cartItems[index].style.transition = 'all 0.3s ease';
+        cartItems[index].style.opacity = '0';
+        cartItems[index].style.transform = 'translateX(-50px)';
+      }
+      
+      // Remove item after animation
+      setTimeout(() => {
+        cart.splice(index, 1);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        loadCart();
+      }, 300);
+    }
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      // Add click animation
+      const btn = document.getElementById("checkoutBtn");
+      btn.style.transform = "scale(0.95)";
+      
+      setTimeout(() => {
+        window.location.href = "checkout.html";
+      }, 200);
+    });
+
+    // Load cart on page load
+    loadCart();
+  </script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - Rapid Sales</title>
+  <link rel="stylesheet" href="style3.css">
+</head>
+<body>
+  <header>
+    <h1>Checkout</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html">Cart</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="checkout-container">
+      <form id="checkoutForm">
+        <h2 class="form-title">Shipping Information</h2>
+        
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Enter your full name" required>
+          <div class="error-message" id="nameError">Please enter your name</div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Enter your email" required>
+          <div class="error-message" id="emailError">Please enter a valid email address</div>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Shipping Address</label>
+          <input type="text" id="address" placeholder="Enter your shipping address" required>
+          <div class="error-message" id="addressError">Please enter your shipping address</div>
+        </div>
+
+        <div class="form-group">
+          <label for="city">City</label>
+          <input type="text" id="city" placeholder="Enter your city" required>
+          <div class="error-message" id="cityError">Please enter your city</div>
+        </div>
+
+        <div class="form-group">
+          <label for="zip">ZIP Code</label>
+          <input type="text" id="zip" placeholder="Enter your ZIP code" required>
+          <div class="error-message" id="zipError">Please enter a valid ZIP code</div>
+        </div>
+
+        <h2 class="form-title">Payment Method</h2>
+
+        <div class="form-group">
+          <label for="payment">Select Payment Method</label>
+          <select id="payment" required>
+            <option value="">Select a payment method</option>
+            <option value="credit">Credit Card</option>
+            <option value="debit">Debit Card</option>
+            <option value="cod">Cash on Delivery</option>
+          </select>
+          <div class="error-message" id="paymentError">Please select a payment method</div>
+        </div>
+
+        <div id="cardDetails" class="payment-details">
+          <div class="form-group">
+            <label for="cardNumber">Card Number</label>
+            <input type="text" id="cardNumber" placeholder="Enter card number">
+            <div class="error-message" id="cardError">Please enter a valid card number</div>
+          </div>
+
+          <div class="form-group">
+            <label for="expiry">Expiry Date</label>
+            <input type="text" id="expiry" placeholder="MM/YY">
+            <div class="error-message" id="expiryError">Please enter a valid expiry date</div>
+          </div>
+
+          <div class="form-group">
+            <label for="cvv">CVV</label>
+            <input type="text" id="cvv" placeholder="CVV">
+            <div class="error-message" id="cvvError">Please enter a valid CVV</div>
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn">
+          <span class="spinner" id="spinner"></span>
+          Place Order
+        </button>
+
+        <div class="success-message" id="successMessage">
+          <h3>Order Placed Successfully!</h3>
+          <p>Thank you for your purchase. Your order confirmation will be emailed to you shortly.</p>
+        </div>
+      </form>
+
+      <div class="order-summary">
+        <h2 class="summary-title">Order Summary</h2>
+        
+        <div class="summary-item">
+          <span>Wireless Headphones</span>
+          <span>₹4,999.00</span>
+        </div>
+        
+        <div class="summary-item">
+          <span>Smart Watch (Qty: 2)</span>
+          <span>₹17,998.00</span>
+        </div>
+        
+        <div class="summary-item">
+          <span>Shipping</span>
+          <span>FREE</span>
+        </div>
+        
+        <div class="summary-item">
+          <span>Tax</span>
+          <span>₹1,799.80</span>
+        </div>
+        
+        <div class="summary-total">
+          <span>Total</span>
+          <span>₹24,796.80</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Show/hide card details based on payment method
+    document.getElementById('payment').addEventListener('change', function() {
+      const cardDetails = document.getElementById('cardDetails');
+      if (this.value === 'credit' || this.value === 'debit') {
+        cardDetails.classList.add('active');
+        
+        // Make card fields required
+        document.getElementById('cardNumber').setAttribute('required', 'true');
+        document.getElementById('expiry').setAttribute('required', 'true');
+        document.getElementById('cvv').setAttribute('required', 'true');
+      } else {
+        cardDetails.classList.remove('active');
+        
+        // Remove required attribute for card fields
+        document.getElementById('cardNumber').removeAttribute('required');
+        document.getElementById('expiry').removeAttribute('required');
+        document.getElementById('cvv').removeAttribute('required');
+      }
+    });
+
+    // Form validation
+    document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      let isValid = true;
+      
+      // Validate name
+      const name = document.getElementById('name');
+      const nameError = document.getElementById('nameError');
+      if (!name.value.trim()) {
+        name.classList.add('error');
+        nameError.classList.add('show');
+        isValid = false;
+      } else {
+        name.classList.remove('error');
+        nameError.classList.remove('show');
+      }
+      
+      // Validate email
+      const email = document.getElementById('email');
+      const emailError = document.getElementById('emailError');
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email.value.trim() || !emailRegex.test(email.value)) {
+        email.classList.add('error');
+        emailError.classList.add('show');
+        isValid = false;
+      } else {
+        email.classList.remove('error');
+        emailError.classList.remove('show');
+      }
+      
+      // Validate address
+      const address = document.getElementById('address');
+      const addressError = document.getElementById('addressError');
+      if (!address.value.trim()) {
+        address.classList.add('error');
+        addressError.classList.add('show');
+        isValid = false;
+      } else {
+        address.classList.remove('error');
+        addressError.classList.remove('show');
+      }
+      
+      // Validate city
+      const city = document.getElementById('city');
+      const cityError = document.getElementById('cityError');
+      if (!city.value.trim()) {
+        city.classList.add('error');
+        cityError.classList.add('show');
+        isValid = false;
+      } else {
+        city.classList.remove('error');
+        cityError.classList.remove('show');
+      }
+      
+      // Validate ZIP code
+      const zip = document.getElementById('zip');
+      const zipError = document.getElementById('zipError');
+      if (!zip.value.trim() || zip.value.length < 5) {
+        zip.classList.add('error');
+        zipError.classList.add('show');
+        isValid = false;
+      } else {
+        zip.classList.remove('error');
+        zipError.classList.remove('show');
+      }
+      
+      // Validate payment method
+      const payment = document.getElementById('payment');
+      const paymentError = document.getElementById('paymentError');
+      if (!payment.value) {
+        payment.classList.add('error');
+        paymentError.classList.add('show');
+        isValid = false;
+      } else {
+        payment.classList.remove('error');
+        paymentError.classList.remove('show');
+      }
+      
+      // If form is valid, submit it
+      if (isValid) {
+        // Show loading spinner
+        document.getElementById('spinner').style.display = 'inline-block';
+        document.getElementById('submitBtn').disabled = true;
+        
+        const orderData = {
+          name: document.getElementById("name").value,
+          email: document.getElementById("email").value,
+          address: document.getElementById("address").value,
+          city: document.getElementById("city").value,
+          zip: document.getElementById("zip").value,
+          payment: document.getElementById("payment").value
+        };
+
+        // For demo purposes, we'll simulate API call
+        setTimeout(() => {
+          // Hide spinner and show success message
+          document.getElementById('spinner').style.display = 'none';
+          document.getElementById('successMessage').classList.add('show');
+          
+          // In a real application, you would send the data to your server
+          console.log('Order data:', orderData);
+          
+          // Clear cart after successful order
+          localStorage.removeItem('cart');
+        }, 2000);
+      }
+    });
+  </script>
+</body>
+</html>
